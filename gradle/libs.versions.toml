@@ -1,0 +1,54 @@
+[versions]
+kotlin = "2.1.20"
+ktor = "3.1.2"
+kotlinxCoroutines = "1.10.1"
+kotlinxSerialization = "1.6.0"
+klogging = "0.9.4"
+gemini-ai-kmp = "0.9.0-1.1.0"
+koin-bom = "4.1.0-Beta5"
+gitlab4japi = "6.0.0-rc.9"
+slf4j-simple = "2.0.3"
+[libraries]
+kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
+# ktor client
+ktor-client-contentNegotiation = { group = "io.ktor", name = "ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-client-core = { group = "io.ktor", name = "ktor-client-core", version.ref = "ktor" }
+ktor-client-okhttp = { group = "io.ktor", name = "ktor-client-okhttp", version.ref = "ktor" }
+ktor-client-logging = { group = "io.ktor", name = "ktor-client-logging", version.ref = "ktor" }
+ktor-serialization-kotlinxSerialization = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor" }
+
+# ktor server
+ktor-server-core = { group = "io.ktor", name = "ktor-server-core", version.ref = "ktor" }
+ktor-server-netty = { group = "io.ktor", name = "ktor-server-netty", version.ref = "ktor" }
+ktor-server-contentNegotiation = { group = "io.ktor", name = "ktor-server-content-negotiation", version.ref = "ktor" }
+ktor-server-auth = { group = "io.ktor", name = "ktor-server-auth", version.ref = "ktor" }
+
+# coroutines
+kotlinx-coroutines = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+
+# serialization
+kotlinx-serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "kotlinxSerialization" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# koin
+koin-bom = { group = "io.insert-koin", name = "koin-bom", version.ref = "koin-bom" }
+koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin-bom" }
+koin-test = { group = "io.insert-koin", name = "koin-test", version.ref = "koin-bom" }
+koin-test-junit5 = { group = "io.insert-koin", name = "koin-test-junit5", version.ref = "koin-bom" }
+
+klogging = { module = "io.klogging:klogging-jvm", version.ref = "klogging" }
+geminiKmp = { module = "dev.shreyaspatil.generativeai:generativeai-google", version.ref = "gemini-ai-kmp" }
+gitlab4japi = { module = "org.gitlab4j:gitlab4j-api", version.ref = "gitlab4japi" }
+slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j-simple" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+[bundles]
+coroutines = ["kotlinx-coroutines"]
+ktor-client = ["ktor-client-core", "ktor-client-okhttp", "ktor-client-logging", "ktor-client-contentNegotiation", "ktor-serialization-kotlinxSerialization"]
+ktor-server = ["ktor-server-core", "ktor-server-netty", "ktor-server-contentNegotiation", "ktor-server-auth"]
+serialization = ["kotlinx-serialization-core", "kotlinx-serialization-json"]
+koin = ["koin-core", "koin-test", "koin-test-junit5"]
