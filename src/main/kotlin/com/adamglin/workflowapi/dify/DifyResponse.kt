@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class WorkflowResponse(
-    @SerialName("workflow_run_id") val workflowRunId: String,
+    @SerialName("workflow_run_id") val workflwRunId: String,
     @SerialName("task_id") val taskId: String,
     val data: WorkflowData
 )
